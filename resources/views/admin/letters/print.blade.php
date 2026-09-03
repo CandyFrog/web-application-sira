@@ -35,6 +35,15 @@
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
     </style>
+    <script>
+        // Auto-open print dialog saat halaman dimuat
+        window.addEventListener('load', function() {
+            // Kecil delay biar konten (font, dsb) keburu load
+            setTimeout(function() {
+                window.print();
+            }, 600);
+        });
+    </script>
 </head>
 <body class="py-8 px-4 sm:px-6">
 

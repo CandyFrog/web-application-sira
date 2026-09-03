@@ -121,93 +121,117 @@
         </div>
 
         <!-- Create Modal -->
-        <div x-show="createModalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm"
-            x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100">
-            <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-pink-100 relative" @click.outside="createModalOpen = false">
-                <button @click="createModalOpen = false" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">✕</button>
+        <div x-show="createModalOpen" x-cloak
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+            style="background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px);"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100">
+            <!-- Centering wrapper -->
+            <div class="min-h-full w-full flex items-center justify-center py-4">
+                <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-pink-100 relative"
+                    @click.outside="createModalOpen = false"
+                    x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+                    x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                    @click.stop>
+                    <button @click="createModalOpen = false" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-400 hover:text-slate-600 flex items-center justify-center transition">✕</button>
 
-                <h3 class="text-lg font-extrabold text-slate-800 mb-4">Tambah Data Warga Baru</h3>
+                    <h3 class="text-lg font-extrabold text-slate-800 mb-4">Tambah Data Warga Baru</h3>
 
-                <form method="POST" action="{{ route('admin.warga.store') }}" class="space-y-4">
-                    @csrf
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">NIK (16 Digit)</label>
-                        <input type="text" name="nik" required maxlength="16" pattern="[0-9]{16}" placeholder="317101..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nama Lengkap</label>
-                        <input type="text" name="name" required placeholder="Nama Warga" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
+                    <form method="POST" action="{{ route('admin.warga.store') }}" class="space-y-4">
+                        @csrf
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Email</label>
-                            <input type="email" name="email" required placeholder="email@warga.id" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">NIK (16 Digit)</label>
+                            <input type="text" name="nik" required maxlength="16" pattern="[0-9]{16}" placeholder="317101..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">No. HP / WA</label>
-                            <input type="text" name="phone" required placeholder="0812..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nama Lengkap</label>
+                            <input type="text" name="name" required placeholder="Nama Warga" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
                         </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Alamat Rumah</label>
-                        <input type="text" name="address" required placeholder="Jl. Mawar No..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Kata Sandi Akun</label>
-                        <input type="password" name="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
-                    </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Email</label>
+                                <input type="email" name="email" required placeholder="email@warga.id" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">No. HP / WA</label>
+                                <input type="text" name="phone" required placeholder="0812..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Alamat Rumah</label>
+                            <input type="text" name="address" required placeholder="Jl. Mawar No..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Kata Sandi Akun</label>
+                            <input type="password" name="password" required placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:ring-2 focus:ring-pink-400">
+                        </div>
 
-                    <div class="pt-2 flex justify-end gap-3">
-                        <button type="button" @click="createModalOpen = false" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">Batal</button>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 text-white text-xs font-bold">Simpan Warga</button>
-                    </div>
-                </form>
+                        <div class="pt-2 flex justify-end gap-3">
+                            <button type="button" @click="createModalOpen = false" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition">Batal</button>
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 text-white text-xs font-bold hover:from-pink-600 transition">Simpan Warga</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
 
         <!-- Edit Modal -->
-        <div x-show="editModalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm"
-            x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100">
-            <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-pink-100 relative" @click.outside="editModalOpen = false">
-                <button @click="editModalOpen = false" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">✕</button>
+        <div x-show="editModalOpen" x-cloak
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+            style="background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px);"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100">
+            <!-- Centering wrapper -->
+            <div class="min-h-full w-full flex items-center justify-center py-4">
+                <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-pink-100 relative"
+                    @click.outside="editModalOpen = false"
+                    x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+                    x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                    @click.stop>
+                    <button @click="editModalOpen = false" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-400 hover:text-slate-600 flex items-center justify-center transition">✕</button>
 
-                <h3 class="text-lg font-extrabold text-slate-800 mb-4">Edit Data Warga</h3>
+                    <h3 class="text-lg font-extrabold text-slate-800 mb-4">Edit Data Warga</h3>
 
-                <form method="POST" :action="'/admin/warga/' + activeWarga.id" class="space-y-4">
-                    @csrf
-                    @method('PUT')
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">NIK (16 Digit)</label>
-                        <input type="text" name="nik" :value="activeWarga.nik" required maxlength="16" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nama Lengkap</label>
-                        <input type="text" name="name" :value="activeWarga.name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
+                    <form method="POST" :action="'/admin/warga/' + activeWarga.id" class="space-y-4">
+                        @csrf
+                        @method('PUT')
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Email</label>
-                            <input type="email" name="email" :value="activeWarga.email" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">NIK (16 Digit)</label>
+                            <input type="text" name="nik" :value="activeWarga.nik" required maxlength="16" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">No. HP / WA</label>
-                            <input type="text" name="phone" :value="activeWarga.phone" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Nama Lengkap</label>
+                            <input type="text" name="name" :value="activeWarga.name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
                         </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Alamat Rumah</label>
-                        <input type="text" name="address" :value="activeWarga.address" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <input type="checkbox" id="is_verified" name="is_verified" value="1" :checked="activeWarga.is_verified" class="w-4 h-4 rounded text-pink-500">
-                        <label for="is_verified" class="text-xs font-bold text-slate-700">Status Terverifikasi (Aktif)</label>
-                    </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Email</label>
+                                <input type="email" name="email" :value="activeWarga.email" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">No. HP / WA</label>
+                                <input type="text" name="phone" :value="activeWarga.phone" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1">Alamat Rumah</label>
+                            <input type="text" name="address" :value="activeWarga.address" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="is_verified" name="is_verified" value="1" :checked="activeWarga.is_verified" class="w-4 h-4 rounded text-pink-500">
+                            <label for="is_verified" class="text-xs font-bold text-slate-700">Status Terverifikasi (Aktif)</label>
+                        </div>
 
-                    <div class="pt-2 flex justify-end gap-3">
-                        <button type="button" @click="editModalOpen = false" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">Batal</button>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold">Update Data</button>
-                    </div>
-                </form>
+                        <div class="pt-2 flex justify-end gap-3">
+                            <button type="button" @click="editModalOpen = false" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition">Batal</button>
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">Update Data</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
 

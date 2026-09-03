@@ -117,7 +117,7 @@
 
                                         @if($letter->status === 'approved')
                                             <!-- Printable PDF Button -->
-                                            <a href="{{ route('admin.letters.print', $letter->id) }}" target="_blank"
+                                            <a href="{{ route('admin.letters.print', $letter->id) }}"
                                                 class="px-3.5 py-1.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold text-[11px] shadow-md shadow-pink-500/20 transition flex items-center gap-1.5">
                                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                                                 <span>Cetak PDF</span>
@@ -143,27 +143,39 @@
         </div>
 
         <!-- Reject Modal -->
-        <div x-show="rejectModalOpen" x-cloak class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm"
-            x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100">
-            <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-rose-100 relative" @click.outside="rejectModalOpen = false">
-                <button @click="rejectModalOpen = false" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">✕</button>
+        <div x-show="rejectModalOpen" x-cloak
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto"
+            style="background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px);"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100">
+            <!-- Centering wrapper -->
+            <div class="min-h-full w-full flex items-center justify-center py-4">
+                <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-rose-100 relative"
+                    @click.outside="rejectModalOpen = false"
+                    x-transition:enter="transition ease-out duration-200"
+                    x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+                    x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                    @click.stop>
+                    <button @click="rejectModalOpen = false" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-400 hover:text-slate-600 flex items-center justify-center transition">✕</button>
 
-                <h3 class="text-lg font-extrabold text-slate-800 mb-1">Tolak Pengajuan Surat</h3>
-                <p class="text-xs text-slate-500 mb-4">Warga: <strong class="text-pink-600" x-text="activeWargaName"></strong></p>
+                    <h3 class="text-lg font-extrabold text-slate-800 mb-1">Tolak Pengajuan Surat</h3>
+                    <p class="text-xs text-slate-500 mb-4">Warga: <strong class="text-pink-600" x-text="activeWargaName"></strong></p>
 
-                <form method="POST" :action="'/admin/letters/' + activeLetterId + '/reject'" class="space-y-4">
-                    @csrf
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Alasan Penolakan Surat</label>
-                        <textarea name="admin_note" rows="3" required placeholder="Contoh: Dokumen KK pendukung belum lengkap / data NIK tidak cocok..."
-                            class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-400"></textarea>
-                    </div>
+                    <form method="POST" :action="'/admin/letters/' + activeLetterId + '/reject'" class="space-y-4">
+                        @csrf
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Alasan Penolakan Surat</label>
+                            <textarea name="admin_note" rows="3" required placeholder="Contoh: Dokumen KK pendukung belum lengkap / data NIK tidak cocok..."
+                                class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-rose-400"></textarea>
+                        </div>
 
-                    <div class="pt-2 flex justify-end gap-3">
-                        <button type="button" @click="rejectModalOpen = false" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">Batal</button>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 shadow-md">Konfirmasi Tolak</button>
-                    </div>
-                </form>
+                        <div class="pt-2 flex justify-end gap-3">
+                            <button type="button" @click="rejectModalOpen = false" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition">Batal</button>
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 shadow-md transition">Konfirmasi Tolak</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
 
