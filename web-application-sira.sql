@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Waktu pembuatan: 10 Sep 2026 pada 01.49
+-- Waktu pembuatan: 10 Sep 2026 pada 02.37
 -- Versi server: 8.0.30
 -- Versi PHP: 8.3.20
 
@@ -72,7 +72,9 @@ INSERT INTO `complaints` (`id`, `user_id`, `title`, `description`, `photo`, `sta
 (1, 2, 'Lampu Jalan Blok C Padam', 'Lampu penerangan jalan umum di depan rumah No. 12 padam sejak 2 hari lalu, kondisi jalan sangat gelap saat malam.', NULL, 'resolved', 'Lampu Bohlam LED sudah diganti oleh tim seksi sarpras RT pada tanggal 11 Agustus 2026.', '2026-08-11 18:14:16', '2026-08-12 18:14:16', '2026-08-12 18:14:16'),
 (2, 3, 'Penumpukan Sampah di Depan Lapangan RT', 'Bak sampah umum mengalami penumpukan karena armada kebersihan terlambat mengambil selama 3 hari.', NULL, 'process', 'Pengurus RT sudah mengontak dinas kebersihan kecamatan, armada tambahan dikirim sore ini.', '2026-08-12 13:14:16', '2026-08-12 18:14:16', '2026-08-12 18:14:16'),
 (3, 4, 'Saluran Air/Got Tersumbat', 'Drainase di sekitar gang 3 meluap saat hujan deras karena terdapat endapan lumpur dan sampah plastik.', NULL, 'pending', NULL, NULL, '2026-08-12 18:14:16', '2026-08-12 18:14:16'),
-(4, 6, 'Ada orang gila di tengah gang', 'Ya gitu sih', 'complaints/YoLR5wsceZsTrQUuYetcKOic2AIIk0xjrxFCCG48.jpg', 'pending', NULL, NULL, '2026-08-12 18:32:09', '2026-08-12 18:32:09');
+(4, 6, 'Ada orang gila di tengah gang', 'Ya gitu sih', 'complaints/YoLR5wsceZsTrQUuYetcKOic2AIIk0xjrxFCCG48.jpg', 'pending', NULL, NULL, '2026-08-12 18:32:09', '2026-08-12 18:32:09'),
+(5, 2, 'duitku habis, masalah besar', 'aduh kering', 'complaints/uQw8PkBhbnXf2e6eHpvLRrXEhNZiJvkamhx1XvRQ.jpg', 'pending', NULL, NULL, '2026-09-09 19:13:27', '2026-09-09 19:13:27'),
+(6, 2, 'negara kita hancur', 'masalah besar BANGET', NULL, 'pending', NULL, NULL, '2026-09-09 19:13:46', '2026-09-09 19:13:46');
 
 -- --------------------------------------------------------
 
@@ -193,7 +195,9 @@ INSERT INTO `letter_requests` (`id`, `user_id`, `letter_number`, `letter_type`, 
 (1, 2, '470/015/RT05/VIII/2026', 'Pengantar SKCK', 'Persyaratan melamar pekerjaan di PT Teknologi Nusantara', 'approved', 'Dokumen lengkap. Surat pengantar telah ditandatangani Ketua RT.', '2026-08-10 18:14:16', '2026-08-12 18:14:16', '2026-08-12 18:14:16'),
 (2, 3, '470/002/RT05/RW02/VIII/2026', 'Pengantar KTP', 'Pengurusan pergantian KTP elektronik yang rusak', 'approved', 'Pengajuan disetujui. Surat pengantar telah diterbitkan.', '2026-08-12 18:26:08', '2026-08-12 18:14:16', '2026-08-12 18:26:08'),
 (3, 4, NULL, 'Surat Keterangan Kelahiran', 'Pengurusan akta kelahiran anak pertama', 'rejected', 'Mohon melengkapi fotokopi Kartu Keluarga terbaru terlebih dahulu.', '2026-08-11 18:14:16', '2026-08-12 18:14:16', '2026-08-12 18:14:16'),
-(4, 6, '470/004/RT05/RW02/VIII/2026', 'Pengantar Izin Keramaian', 'saya mau nikah sama hanni newjeans', 'approved', 'Pengajuan disetujui. Surat pengantar telah diterbitkan.', '2026-08-12 18:33:33', '2026-08-12 18:33:16', '2026-08-12 18:33:33');
+(4, 6, '470/004/RT05/RW02/VIII/2026', 'Pengantar Izin Keramaian', 'saya mau nikah sama hanni newjeans', 'approved', 'Pengajuan disetujui. Surat pengantar telah diterbitkan.', '2026-08-12 18:33:33', '2026-08-12 18:33:16', '2026-08-12 18:33:33'),
+(5, 2, NULL, 'Pengantar Izin Keramaian', 'aku mau mbojo', 'pending', NULL, NULL, '2026-09-09 19:12:20', '2026-09-09 19:12:20'),
+(6, 2, NULL, 'Pengantar KTP', 'ktp ku rusak', 'pending', NULL, NULL, '2026-09-09 19:12:31', '2026-09-09 19:12:31');
 
 -- --------------------------------------------------------
 
@@ -251,11 +255,13 @@ CREATE TABLE `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
+('2W9UrsCOSm0gPZ4jDXBTZx0duXVYeWKi9rbszoHg', 1, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiI3M1BEc0NEZmF2b2M1eWkwUjBYOUt2MTNaaVZTVFJVaTFUTEFaRE5nIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6WyJzdWNjZXNzIl19LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2xvZ2luIiwicm91dGUiOiJsb2dpbiJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6MSwic3VjY2VzcyI6IlNlbGFtYXQgZGF0YW5nIGtlbWJhbGksIFBlbmd1cnVzIFJUISJ9', 1789007031),
 ('8894T37bsbpMdi39HXbQEovkFyIKc2yFQ7gCey29', 12, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJRV3Fxa3RxOEhReVVmRW9POFNoZUY2YmN4R054bEZUcFdkSGlibmY2IiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6WyJzdWNjZXNzIl19LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL3JlZ2lzdGVyIiwicm91dGUiOiJyZWdpc3RlciJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6MTIsInN1Y2Nlc3MiOiJSZWdpc3RyYXNpIGJlcmhhc2lsISBBa3VuIEFuZGEgc2VkYW5nIG1lbnVuZ2d1IHZlcmlmaWthc2kgUGVuZ3VydXMgUlQuIn0=', 1789004740),
+('CpDzqPyZeZGk0FD0GYMFGf6mentlKLP0urjrdyxB', 2, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJaTGMzNU9LMGd5RjJqTDlURjdUNDlLMU5BSzZibElaSm1xMVB0SnFlIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6WyJzdWNjZXNzIl19LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2xvZ2luIiwicm91dGUiOiJsb2dpbiJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6Miwic3VjY2VzcyI6IlNlbGFtYXQgZGF0YW5nIGRpIEFwbGlrYXNpIFNJUkEhIn0=', 1789007075),
 ('cQUtpyELJYLViZebEfJII0uwWvnPgTJDCsnR6z9P', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJpR3ZxemprbnVUOWFIMFpBTHpEMzM3NjZZM0NyTUdjMmhYYUNGbVN2IiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL2xvZ2luIiwicm91dGUiOiJsb2dpbiJ9fQ==', 1789002923),
 ('FPklO5H4fFTlDxccJD1V4xMi8Usf7Jz06UuaFnRH', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Code/1.136.1 Chrome/148.0.7778.280 Electron/42.10.0 Safari/537.36', 'eyJfdG9rZW4iOiJhd0Fod25Mek5xV2JqS3owUzRRajFSeDJCR3pHUlVpazg5TnI4bUJDIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwIiwicm91dGUiOiJob21lIn0sIl9mbGFzaCI6eyJvbGQiOltdLCJuZXciOltdfX0=', 1789003607),
-('FSBUGVcIAbJ6USVPrECmWLScahy1QKsf4zcTMsyU', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiIwUXNPU1BlMWY0ejFsempxUDh1Zm5Udmk4aldQQWVZclNsMEFKdXpVIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6W119LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDAiLCJyb3V0ZSI6ImhvbWUifX0=', 1789004806),
 ('GbaWkH1Q6DKLVoyXf5rBAHwZtfh1m24iVg7pq9Xg', 11, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJkUHN0bkdYMElmVVRiNzYzb3ZCUWowU1BMek45aWd5U0FOcHJIUXpOIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6WyJzdWNjZXNzIl19LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL3JlZ2lzdGVyIiwicm91dGUiOiJyZWdpc3RlciJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6MTEsInN1Y2Nlc3MiOiJSZWdpc3RyYXNpIGJlcmhhc2lsISBBa3VuIEFuZGEgc2VkYW5nIG1lbnVuZ2d1IHZlcmlmaWthc2kgUGVuZ3VydXMgUlQuIn0=', 1789004706),
+('Yc6rSb5w2YLWp3yil5bqRVixMJ8JJIZbkBZajevv', 2, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJZOGM2SVZlalk2YVJueFpkclNwWDF6dFNob0RoY3VJY1JGak9ObGtJIiwibG9naW5fd2ViXzU5YmEzNmFkZGMyYjJmOTQwMTU4MGYwMTRjN2Y1OGVhNGUzMDk4OWQiOjIsIl9mbGFzaCI6eyJuZXciOltdLCJvbGQiOltdfSwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC93YXJnYVwvY29tcGxhaW50cyIsInJvdXRlIjoid2FyZ2EuY29tcGxhaW50cyJ9fQ==', 1789007857),
 ('yFPE97W4GxVb3YQlfK1uadTOnY5bGY7x5fthK1mx', 9, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiI5ZUQ3bGtMeTZ2ZFlRWkJ1VVV6V3NMVUU1V2k3UmhiRmI2VXE4Z2IyIiwiX2ZsYXNoIjp7Im5ldyI6W10sIm9sZCI6WyJzdWNjZXNzIl19LCJfcHJldmlvdXMiOnsidXJsIjoiaHR0cDpcL1wvMTI3LjAuMC4xOjgwMDBcL3JlZ2lzdGVyIiwicm91dGUiOiJyZWdpc3RlciJ9LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6OSwic3VjY2VzcyI6IlJlZ2lzdHJhc2kgYmVyaGFzaWwhIEFrdW4gQW5kYSBzZWRhbmcgbWVudW5nZ3UgdmVyaWZpa2FzaSBQZW5ndXJ1cyBSVC4ifQ==', 1789003852),
 ('zTSI3Gu3vNgsTrM3WnJvAWajgtfXRM9CGkh7zoFo', 8, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36', 'eyJfdG9rZW4iOiJoMkFBYWZma3hTbGdIVTgyU0x1U2lsQmFIRTZsOUFhOG9NTUhOZWJsIiwiX3ByZXZpb3VzIjp7InVybCI6Imh0dHA6XC9cLzEyNy4wLjAuMTo4MDAwXC9yZWdpc3RlciIsInJvdXRlIjoicmVnaXN0ZXIifSwiX2ZsYXNoIjp7Im9sZCI6WyJzdWNjZXNzIl0sIm5ldyI6W119LCJsb2dpbl93ZWJfNTliYTM2YWRkYzJiMmY5NDAxNTgwZjAxNGM3ZjU4ZWE0ZTMwOTg5ZCI6OCwic3VjY2VzcyI6IlJlZ2lzdHJhc2kgYmVyaGFzaWwhIEFrdW4gQW5kYSBzZWRhbmcgbWVudW5nZ3UgdmVyaWZpa2FzaSBQZW5ndXJ1cyBSVC4ifQ==', 1789003791);
 
@@ -393,7 +399,7 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT untuk tabel `complaints`
 --
 ALTER TABLE `complaints`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT untuk tabel `dues`
@@ -417,7 +423,7 @@ ALTER TABLE `jobs`
 -- AUTO_INCREMENT untuk tabel `letter_requests`
 --
 ALTER TABLE `letter_requests`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT untuk tabel `migrations`

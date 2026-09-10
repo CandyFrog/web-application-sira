@@ -195,10 +195,10 @@
 
             <!-- Bottom Logout Action -->
             <div class="pt-4 border-t sira-border">
-                <form method="POST" action="{{ route('logout') }}">
+                <form id="legacy-sidebar-logout-form" method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit"
-                        class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border sira-border transition duration-200 text-xs font-bold">
+                        class="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 border sira-border transition duration-200 text-xs font-bold cursor-pointer">
                         <span class="flex items-center gap-2.5">
                             <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
                             <span>Keluar dari Sistem</span>

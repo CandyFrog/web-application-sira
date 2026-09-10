@@ -10,9 +10,26 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            dark: '#0c0f17',
+                            card: '#111827',
+                            border: '#1a2235',
+                            pink: '#ec4899',
+                            pinkHover: '#db2777',
+                            yellow: '#facc15',
+                            yellowHover: '#eab308',
+                        }
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                        '5xl': '2.5rem',
+                        '6xl': '3.2rem',
+                    }
                 }
             }
         }
@@ -297,41 +314,21 @@
                 </div>
                 <!-- Date -->
                 <div class="hidden md:block text-xs font-medium" style="color:#4b5778;">{{ date('d F Y') }}</div>
-                <!-- User avatar -->
-                <div x-data="{ open: false }" class="relative">
-                    <button @click="open = !open" class="flex items-center gap-2 p-1.5 rounded-xl transition" style="background-color:#0f1625; border:1px solid #1a2235;">
-                        <div class="w-7 h-7 rounded-lg flex items-center justify-center font-black text-xs"
-                             style="background: linear-gradient(135deg, #ec4899, #facc15); color: #0c0f17;">
-                            {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                        </div>
-                        <svg class="w-3 h-3" :class="open ? 'rotate-180' : ''" style="color:#4b5778; transition: transform 0.2s;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                    </button>
-                    <div x-show="open" x-cloak @click.outside="open = false"
-                         x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0 scale-95 translate-y-1" x-transition:enter-end="opacity-100 scale-100 translate-y-0"
-                         class="absolute right-0 top-12 w-60 rounded-2xl p-2 z-50 shadow-xl animate-slidedown"
-                         style="background:#0d121c; border:1px solid #1a2235;">
-                        <!-- User info -->
-                        <div class="px-3 py-3 mb-1" style="border-bottom:1px solid #1a2235;">
-                            <div class="font-bold text-white text-sm truncate">{{ auth()->user()->name }}</div>
-                            <div class="text-[11px] truncate mt-0.5" style="color:#4b5778;">{{ auth()->user()->email }}</div>
-                            <div class="text-[10px] font-mono mt-0.5" style="color:#ec4899;">NIK: {{ auth()->user()->nik }}</div>
-                        </div>
-                        @if(!auth()->user()->isAdmin() && auth()->user()->is_verified)
-                            <a href="{{ route('warga.profile') }}" class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition" style="color:#94a3b8;" onmouseover="this.style.background='rgba(255,255,255,0.05)';this.style.color='#f1f5f9';" onmouseout="this.style.background='transparent';this.style.color='#94a3b8';">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-                                Profil & Data Kependudukan
-                            </a>
-                        @endif
-                        <div style="border-top:1px solid #1a2235; margin-top:4px; padding-top:4px;">
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button type="submit" class="flex w-full items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition" style="color:#f87171;" onmouseover="this.style.background='rgba(239,68,68,0.1)';" onmouseout="this.style.background='transparent';">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-                                    Keluar / Logout
-                                </button>
-                            </form>
-                        </div>
+                <!-- User profile badge (No dropdown) -->
+                @php
+                    $rawName = trim(auth()->user()->name);
+                    $nameParts = explode(' ', $rawName);
+                    $displayName = strlen($rawName) <= 15 ? $rawName : ($nameParts[0] ?? $rawName);
+                @endphp
+                <div class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl border"
+                     style="background-color:#0f1625; border-color:#1a2235;">
+                    <div class="w-7 h-7 rounded-lg flex items-center justify-center font-black text-xs shrink-0 shadow-sm"
+                         style="background: linear-gradient(135deg, #ec4899, #facc15); color: #0c0f17;">
+                        {{ strtoupper(substr($rawName, 0, 1)) }}
                     </div>
+                    <span class="text-xs font-bold text-white max-w-[140px] sm:max-w-[200px] truncate">
+                        {{ $displayName }}
+                    </span>
                 </div>
             </div>
         </header>

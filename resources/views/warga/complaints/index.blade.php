@@ -68,10 +68,11 @@
                     </div>
 
                     <button type="submit"
-                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-brand-yellow to-amber-500 text-slate-950 font-black text-sm shadow-xl shadow-brand-yellow/20 hover:brightness-110 hover:scale-[1.01] transition-all duration-200 flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                        style="background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%) !important; color: #070a10 !important;"
+                        class="w-full py-4 px-6 rounded-2xl font-black text-sm shadow-xl shadow-amber-500/20 hover:brightness-110 hover:scale-[1.01] active:scale-[0.99] transition-all duration-200 cursor-pointer flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
                         <span>Kirim Laporan Pengaduan</span>
-                        <span>&rarr;</span>
+                        <span class="text-base">&rarr;</span>
                     </button>
                 </form>
             </div>

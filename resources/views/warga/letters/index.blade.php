@@ -70,8 +70,10 @@
                     </div>
 
                     <button type="submit"
-                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-brand-pink to-brand-yellow text-slate-950 font-black text-sm shadow-xl shadow-brand-pink/25 hover:brightness-110 hover:scale-[1.01] transition-all">
-                        Kirim Pengajuan Surat &rarr;
+                        style="background: linear-gradient(135deg, #ec4899 0%, #facc15 100%) !important; color: #070a10 !important;"
+                        class="w-full py-4 px-6 rounded-2xl font-black text-sm shadow-xl shadow-pink-500/25 hover:brightness-110 hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer flex items-center justify-center gap-2">
+                        <span>Kirim Pengajuan Surat</span>
+                        <span class="text-base">&rarr;</span>
                     </button>
                 </form>
             </div>
