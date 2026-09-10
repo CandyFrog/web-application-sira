@@ -1,296 +1,371 @@
-<x-app-layout title="Dashboard Pengurus RT - SIRA">
+<x-app-layout title="Overview Dashboard - SIRA">
     
-    <!-- Welcome Header -->
-    <div class="mb-8 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+    <!-- Top Greeting & Header Bar (Ala Gambar 5 Quantix) -->
+    <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
             <div class="flex items-center gap-2 mb-2">
-                <span class="px-3 py-1 bg-gradient-to-r from-pink-100 to-amber-100 border border-pink-200/60 text-pink-700 rounded-full text-[11px] font-extrabold uppercase tracking-wider">
-                    🏡 Dashboard Pengurus RT 05 / RW 02
+                <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border"
+                      style="background-color: rgba(236, 72, 153, 0.15); border-color: rgba(236, 72, 153, 0.35); color: #f472b6;">
+                    RT 05 / RW 02 Kebayoran
                 </span>
-                <span class="text-xs text-slate-400 font-medium">{{ date('l, d F Y') }}</span>
+                <span class="text-xs text-slate-400 font-bold">&bull; {{ date('l, d F Y') }}</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-800 tracking-tight leading-tight">
-                Ringkasan Layanan & Statistik RT
+            <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                Ringkasan Layanan &amp; Aktivitas RT
             </h1>
-            <p class="text-xs text-slate-500 mt-1 font-medium">Selamat datang kembali, <strong class="text-pink-600">{{ auth()->user()->name }}</strong>. Berikut adalah ringkasan aktivitas warga hari ini.</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1 font-medium">
+                Selamat datang kembali, <strong class="text-pink-400 font-extrabold">{{ auth()->user()->name }}</strong>. Berikut adalah data terkini hari ini.
+            </p>
         </div>
 
         <div class="flex items-center gap-3 shrink-0">
-            <a href="{{ route('admin.warga') }}" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs shadow-sm hover:bg-slate-50 hover:-translate-y-0.5 transition-all">
+            <a href="{{ route('admin.warga') }}" 
+               class="px-5 py-3 rounded-2xl text-slate-200 hover:text-white font-extrabold text-xs transition-all shadow-sm border border-slate-700 hover:border-slate-500"
+               style="background-color: #151d2e;">
                 + Tambah Warga
             </a>
-            <a href="{{ route('admin.dues') }}" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-rose-400 text-white font-bold text-xs shadow-md shadow-pink-500/20 hover:from-pink-600 hover:-translate-y-0.5 transition-all">
-                ⚡ Tagihan Iuran
+            <a href="{{ route('admin.dues') }}" 
+               class="px-5 py-3 rounded-2xl brand-gradient-btn text-slate-950 font-black text-xs shadow-lg shadow-pink-500/20 hover:brightness-110 transition-all">
+                ⚡ Kelola Kas Iuran
             </a>
         </div>
     </div>
 
-    <!-- Metric Cards Grid -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+    <!-- 4 METRIC CARDS (PERSIS GAYA KARTU BITCOIN QUANTIX GAMBAR 5) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
         
-        <!-- Card 1: Total Warga -->
-        <a href="{{ route('admin.warga') }}" class="group relative bg-white rounded-3xl p-6 border border-pink-100/80 shadow-sm hover:shadow-lg hover:shadow-pink-500/10 hover:-translate-y-1 transition-all duration-200 overflow-hidden cursor-pointer">
-            <div class="absolute -right-4 -top-4 w-20 h-20 bg-pink-50 rounded-full border border-pink-100"></div>
-            <div class="relative z-10">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600">Total Warga RT</span>
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500 to-rose-400 text-white flex items-center justify-center shadow-md shadow-pink-500/25">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <!-- Metric 1: Total Warga RT -->
+        <a href="{{ route('admin.warga') }}" 
+           class="group rounded-3xl p-6 transition-all duration-200 relative overflow-hidden shadow-xl border sira-border sira-card sira-card-hover block">
+            
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-xs"
+                         style="background-color: rgba(236, 72, 153, 0.2); color: #f472b6; border: 1px solid rgba(236, 72, 153, 0.4);">
+                        👥
+                    </div>
+                    <div>
+                        <div class="text-xs font-black text-white">Data Warga</div>
+                        <div class="text-[10px] text-slate-400 font-semibold">RT 05 / RW 02</div>
                     </div>
                 </div>
-                <div class="text-4xl font-extrabold text-slate-800">{{ $totalWarga }}</div>
-                <div class="text-[11px] text-slate-500 font-semibold mt-1 flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
-                    Warga Aktif Terverifikasi
-                </div>
+                <span class="text-xs text-slate-500 group-hover:text-pink-400 transition">&rarr;</span>
+            </div>
+
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Total Warga</div>
+            <div class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
+                {{ $totalWarga }} <span class="text-sm font-bold text-slate-400">Jiwa</span>
+            </div>
+
+            <div class="mt-4 pt-3 border-t sira-border flex items-center justify-between text-xs">
+                <span class="text-emerald-400 font-extrabold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>Warga Terverifikasi</span>
+                </span>
+                <span class="text-slate-400 font-mono text-[11px] font-bold">100% Aktif</span>
             </div>
         </a>
 
-        <!-- Card 2: Surat Pending -->
-        <a href="{{ route('admin.letters') }}?status=pending" class="group relative bg-white rounded-3xl p-6 border border-amber-100/80 shadow-sm hover:shadow-lg hover:shadow-amber-500/10 hover:-translate-y-1 transition-all duration-200 overflow-hidden cursor-pointer">
-            <div class="absolute -right-4 -top-4 w-20 h-20 bg-amber-50 rounded-full border border-amber-100"></div>
-            <div class="relative z-10">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Surat Pending</span>
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-400 text-white flex items-center justify-center shadow-md shadow-amber-500/25">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <!-- Metric 2: Surat Pending -->
+        <a href="{{ route('admin.letters') }}?status=pending" 
+           class="group rounded-3xl p-6 transition-all duration-200 relative overflow-hidden shadow-xl border sira-border sira-card sira-card-hover block">
+            
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-xs"
+                         style="background-color: rgba(250, 204, 21, 0.2); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.4);">
+                        📄
+                    </div>
+                    <div>
+                        <div class="text-xs font-black text-white">Surat Pengantar</div>
+                        <div class="text-[10px] text-slate-400 font-semibold">Verifikasi Berkas</div>
                     </div>
                 </div>
-                <div class="text-4xl font-extrabold text-slate-800">{{ $pendingLetters }}</div>
-                <div class="text-[11px] text-amber-700 font-semibold mt-1 flex items-center gap-1">
-                    @if($pendingLetters > 0)
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse inline-block"></span>
-                        Perlu Tindakan Segera
-                    @else
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
-                        Semua Sudah Diproses
-                    @endif
-                </div>
+                <span class="text-xs text-slate-500 group-hover:text-amber-400 transition">&rarr;</span>
+            </div>
+
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Menunggu Tinjauan</div>
+            <div class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
+                {{ $pendingLetters }} <span class="text-sm font-bold text-slate-400">Berkas</span>
+            </div>
+
+            <div class="mt-4 pt-3 border-t sira-border flex items-center justify-between text-xs">
+                @if($pendingLetters > 0)
+                    <span class="text-amber-300 font-extrabold flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                        <span>Perlu Tindakan RT</span>
+                    </span>
+                @else
+                    <span class="text-emerald-400 font-extrabold flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Semua Beres</span>
+                    </span>
+                @endif
+                <span class="text-slate-400 text-[11px] font-bold">Respon Kilat</span>
             </div>
         </a>
 
-        <!-- Card 3: Pengaduan Aktif -->
-        <a href="{{ route('admin.complaints') }}" class="group relative bg-white rounded-3xl p-6 border border-sky-100/80 shadow-sm hover:shadow-lg hover:shadow-sky-500/10 hover:-translate-y-1 transition-all duration-200 overflow-hidden cursor-pointer">
-            <div class="absolute -right-4 -top-4 w-20 h-20 bg-sky-50 rounded-full border border-sky-100"></div>
-            <div class="relative z-10">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Pengaduan Aktif</span>
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-blue-500 text-white flex items-center justify-center shadow-md shadow-sky-500/25">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+        <!-- Metric 3: Pengaduan Aktif -->
+        <a href="{{ route('admin.complaints') }}" 
+           class="group rounded-3xl p-6 transition-all duration-200 relative overflow-hidden shadow-xl border sira-border sira-card sira-card-hover block">
+            
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-xs"
+                         style="background-color: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);">
+                        📢
+                    </div>
+                    <div>
+                        <div class="text-xs font-black text-white">Laporan Warga</div>
+                        <div class="text-[10px] text-slate-400 font-semibold">Fasilitas Lingkungan</div>
                     </div>
                 </div>
-                <div class="text-4xl font-extrabold text-slate-800">{{ $unresolvedComplaints }}</div>
-                <div class="text-[11px] text-sky-700 font-semibold mt-1 flex items-center gap-1">
-                    @if($unresolvedComplaints > 0)
-                        <span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse inline-block"></span>
-                        Perlu Penanganan RT
-                    @else
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
-                        Semua Sudah Ditangani
-                    @endif
-                </div>
+                <span class="text-xs text-slate-500 group-hover:text-sky-400 transition">&rarr;</span>
+            </div>
+
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Pengaduan Berjalan</div>
+            <div class="text-3xl sm:text-4xl font-black text-white tracking-tight mt-1">
+                {{ $unresolvedComplaints }} <span class="text-sm font-bold text-slate-400">Laporan</span>
+            </div>
+
+            <div class="mt-4 pt-3 border-t sira-border flex items-center justify-between text-xs">
+                @if($unresolvedComplaints > 0)
+                    <span class="text-sky-300 font-extrabold flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
+                        <span>Butuh Penanganan</span>
+                    </span>
+                @else
+                    <span class="text-emerald-400 font-extrabold flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>Lingkungan Tertib</span>
+                    </span>
+                @endif
+                <span class="text-slate-400 text-[11px] font-bold">24 Jam</span>
             </div>
         </a>
 
-        <!-- Card 4: Total Kas Terkumpul -->
-        <a href="{{ route('admin.dues') }}" class="group relative bg-white rounded-3xl p-6 border border-emerald-100/80 shadow-sm hover:shadow-lg hover:shadow-emerald-500/10 hover:-translate-y-1 transition-all duration-200 overflow-hidden cursor-pointer">
-            <div class="absolute -right-4 -top-4 w-20 h-20 bg-emerald-50 rounded-full border border-emerald-100"></div>
-            <div class="relative z-10">
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Total Kas Iuran</span>
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-white flex items-center justify-center shadow-md shadow-emerald-500/25">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <!-- Metric 4: Total Kas RT -->
+        <a href="{{ route('admin.dues') }}" 
+           class="group rounded-3xl p-6 transition-all duration-200 relative overflow-hidden shadow-xl border sira-border sira-card sira-card-hover block">
+            
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center font-black text-xs"
+                         style="background-color: rgba(52, 211, 153, 0.2); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.4);">
+                        💰
+                    </div>
+                    <div>
+                        <div class="text-xs font-black text-white">Kas Iuran RT</div>
+                        <div class="text-[10px] text-slate-400 font-semibold">Penerimaan Lunas</div>
                     </div>
                 </div>
-                <div class="text-xl font-extrabold text-slate-800">Rp {{ number_format($totalDuesCollected, 0, ',', '.') }}</div>
-                <div class="text-[11px] text-emerald-700 font-semibold mt-1 flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
-                    Total Lunas Seluruh Periode
-                </div>
+                <span class="text-xs text-slate-500 group-hover:text-emerald-400 transition">&rarr;</span>
+            </div>
+
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Saldo Terkumpul</div>
+            <div class="text-2xl sm:text-3xl font-black text-white tracking-tight mt-1 truncate">
+                Rp {{ number_format($totalDuesCollected, 0, ',', '.') }}
+            </div>
+
+            <div class="mt-4 pt-3 border-t sira-border flex items-center justify-between text-xs">
+                <span class="text-emerald-400 font-extrabold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>Masuk ke Rekening</span>
+                </span>
+                <span class="text-slate-400 font-mono text-[11px] font-bold">Mandiri</span>
             </div>
         </a>
 
     </div>
 
-    <!-- Main Grid: Verification Queue (7col) + Dues Chart (5col) -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+    <!-- MAIN GRID SECTION (Ala Gambar 5 Market Overview + Side Activities) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
-        <!-- Warga Verification Queue -->
-        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm">
-            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
-                <div>
-                    <h2 class="text-base font-bold text-slate-800">Antrean Verifikasi Warga Baru</h2>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Setujui pendaftaran agar warga dapat menggunakan layanan SIRA</p>
+        <!-- Left 8 Cols: Verification Queue Table + Monthly Dues -->
+        <div class="lg:col-span-8 space-y-8">
+            
+            <!-- Bento Box: Verification Queue (Ala Market Overview Table Gambar 5) -->
+            <div class="sira-card rounded-3xl p-6 sm:p-7 border sira-border shadow-2xl">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b sira-border">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-extrabold text-amber-400 uppercase tracking-widest">Antrean Verifikasi</span>
+                            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        </div>
+                        <h2 class="text-lg font-black text-white tracking-tight mt-0.5">Pendaftaran Warga Baru</h2>
+                    </div>
+
+                    @if($unverifiedWarga->count() > 0)
+                        <span class="px-3.5 py-1 text-xs font-black rounded-full border border-amber-500/40"
+                              style="background-color: rgba(250, 204, 21, 0.15); color: #facc15;">
+                            {{ $unverifiedWarga->count() }} Menunggu Persetujuan
+                        </span>
+                    @else
+                        <span class="px-3.5 py-1 text-xs font-bold text-emerald-400 rounded-full border border-emerald-500/30"
+                              style="background-color: rgba(16, 185, 129, 0.15);">
+                            ✓ Tidak Ada Antrean
+                        </span>
+                    @endif
                 </div>
+
                 @if($unverifiedWarga->count() > 0)
-                    <span class="px-3 py-1.5 bg-amber-100 text-amber-800 text-xs font-extrabold rounded-full border border-amber-200 animate-pulse">
-                        {{ $unverifiedWarga->count() }} Menunggu
-                    </span>
+                    <div class="space-y-3">
+                        @foreach($unverifiedWarga as $w)
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl border sira-border transition"
+                                 style="background-color: #151d2e;">
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-black text-sm text-slate-950 shrink-0 shadow-md"
+                                         style="background: linear-gradient(135deg, #ec4899, #facc15);">
+                                        {{ strtoupper(substr($w->name, 0, 1)) }}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="font-black text-white text-sm">{{ $w->name }}</div>
+                                        <div class="font-mono text-pink-400 text-xs font-bold">{{ $w->nik }}</div>
+                                        <div class="text-[11px] text-slate-300 truncate mt-0.5">{{ $w->phone }} &bull; {{ Str::limit($w->address, 40) }}</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <form method="POST" action="{{ route('admin.warga.verify', $w->id) }}">
+                                        @csrf
+                                        <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xs shadow-md transition">
+                                            Setujui Warga
+                                        </button>
+                                    </form>
+                                    <form method="POST" action="{{ route('admin.warga.destroy', $w->id) }}" onsubmit="return confirm('Tolak & hapus pendaftaran {{ $w->name }}?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold text-xs transition border border-rose-500/30">
+                                            Tolak
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
                 @else
-                    <span class="px-3 py-1.5 bg-emerald-100 text-emerald-700 text-xs font-bold rounded-full border border-emerald-200">
-                        ✓ Semua Terverifikasi
-                    </span>
+                    <div class="py-10 text-center text-slate-400 text-xs">
+                        <div class="text-3xl mb-2">🎉</div>
+                        Semua pendaftaran warga baru sudah selesai diverifikasi.
+                    </div>
                 @endif
             </div>
 
-            @if($unverifiedWarga->count() > 0)
+            <!-- Bento Box: Rekapitulasi Kas RT Per Bulan -->
+            <div class="sira-card rounded-3xl p-6 sm:p-7 border sira-border shadow-2xl">
+                <div class="flex items-center justify-between mb-6 pb-4 border-b sira-border">
+                    <div>
+                        <span class="text-xs font-extrabold text-emerald-400 uppercase tracking-widest">Catatan Kas</span>
+                        <h2 class="text-lg font-black text-white tracking-tight mt-0.5">Rekapitulasi Kas Iuran Per Bulan</h2>
+                    </div>
+                    <a href="{{ route('admin.dues') }}" class="text-xs font-bold text-amber-300 hover:underline">
+                        Kelola Seluruh Kas &rarr;
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    @forelse($duesByMonth as $dbm)
+                        <div class="p-4 rounded-2xl border sira-border flex items-center justify-between gap-3"
+                             style="background-color: #151d2e;">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-base"
+                                     style="background-color: rgba(52, 211, 153, 0.15); border: 1px solid rgba(52, 211, 153, 0.3); color: #34d399;">
+                                    💰
+                                </div>
+                                <div>
+                                    <div class="text-xs font-black text-white">{{ $dbm->month_year }}</div>
+                                    <div class="text-[10px] text-emerald-400 font-bold">Terkumpul Lunas</div>
+                                </div>
+                            </div>
+                            <div class="text-sm font-black text-white">
+                                Rp {{ number_format($dbm->total, 0, ',', '.') }}
+                            </div>
+                        </div>
+                    @empty
+                        <div class="col-span-2 py-8 text-center text-slate-400 text-xs">
+                            Belum ada riwayat penerimaan kas yang tercatat.
+                        </div>
+                    @endforelse
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Right 4 Cols: Quick Letter Review & Recent Complaints -->
+        <div class="lg:col-span-4 space-y-8">
+            
+            <!-- Quick Review Pending Letters -->
+            <div class="sira-card rounded-3xl p-6 border sira-border shadow-2xl">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b sira-border">
+                    <div>
+                        <h3 class="text-sm font-black text-white">Surat Menunggu Tinjauan</h3>
+                        <p class="text-[11px] text-slate-400 font-medium">Permohonan warga RT 05</p>
+                    </div>
+                    <a href="{{ route('admin.letters') }}" class="text-[11px] font-black text-pink-400 hover:underline">
+                        Lihat Semua &rarr;
+                    </a>
+                </div>
+
                 <div class="space-y-3">
-                    @foreach($unverifiedWarga as $w)
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-2xl bg-amber-50/60 border border-amber-100 hover:bg-amber-50 transition">
-                            <div class="flex items-center gap-3 flex-1 min-w-0">
-                                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-400 text-white font-extrabold flex items-center justify-center text-sm shadow shrink-0">
-                                    {{ strtoupper(substr($w->name, 0, 1)) }}
-                                </div>
-                                <div class="min-w-0">
-                                    <div class="font-bold text-slate-800 text-sm">{{ $w->name }}</div>
-                                    <div class="font-mono text-[11px] text-pink-600 font-bold">{{ $w->nik }}</div>
-                                    <div class="text-[10px] text-slate-500 truncate">{{ $w->phone }} &bull; {{ Str::limit($w->address, 40) }}</div>
-                                </div>
+                    @forelse($recentPendingLetters as $l)
+                        <div class="p-3.5 rounded-2xl border sira-border flex items-center justify-between gap-3"
+                             style="background-color: #151d2e;">
+                            <div class="min-w-0">
+                                <div class="font-black text-white text-xs truncate">{{ $l->user->name }}</div>
+                                <div class="text-amber-300 font-bold text-[11px] mt-0.5 truncate">{{ $l->letter_type }}</div>
                             </div>
+                            <a href="{{ route('admin.letters') }}" 
+                               class="px-3.5 py-1.5 rounded-xl text-slate-950 font-black text-[11px] shrink-0 transition"
+                               style="background-color: #facc15;">
+                                Proses
+                            </a>
+                        </div>
+                    @empty
+                        <div class="py-6 text-center text-slate-400 text-xs">
+                            ✓ Tidak ada surat pending
+                        </div>
+                    @endforelse
+                </div>
+            </div>
 
-                            <div class="flex items-center gap-2 shrink-0">
-                                <form method="POST" action="{{ route('admin.warga.verify', $w->id) }}">
-                                    @csrf
-                                    <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                                        Setujui
-                                    </button>
-                                </form>
-                                <form method="POST" action="{{ route('admin.warga.destroy', $w->id) }}" onsubmit="return confirm('Tolak & hapus pendaftaran {{ $w->name }}?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs transition">
-                                        Tolak
-                                    </button>
-                                </form>
+            <!-- Recent Complaints Activity -->
+            <div class="sira-card rounded-3xl p-6 border sira-border shadow-2xl">
+                <div class="flex items-center justify-between mb-4 pb-3 border-b sira-border">
+                    <div>
+                        <h3 class="text-sm font-black text-white">Laporan Pengaduan Baru</h3>
+                        <p class="text-[11px] text-slate-400 font-medium">Fasilitas lingkungan RT</p>
+                    </div>
+                    <a href="{{ route('admin.complaints') }}" class="text-[11px] font-black text-pink-400 hover:underline">
+                        Lihat Semua &rarr;
+                    </a>
+                </div>
+
+                <div class="space-y-3">
+                    @forelse($recentComplaints as $c)
+                        <div class="p-3.5 rounded-2xl border sira-border" style="background-color: #151d2e;">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="font-black text-white text-xs truncate">{{ $c->title }}</span>
+                                @if($c->status === 'pending')
+                                    <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/40 shrink-0">Pending</span>
+                                @elseif($c->status === 'process')
+                                    <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-sky-500/20 text-sky-300 border border-sky-500/40 shrink-0">Diproses</span>
+                                @else
+                                    <span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 shrink-0">Selesai</span>
+                                @endif
                             </div>
+                            <div class="text-[11px] text-slate-300 line-clamp-1">{{ $c->description }}</div>
+                            <div class="text-[10px] text-slate-400 mt-1.5 font-bold">Oleh: {{ $c->user->name }}</div>
                         </div>
-                    @endforeach
-                </div>
-            @else
-                <div class="py-10 text-center">
-                    <div class="text-4xl mb-3">✅</div>
-                    <div class="text-sm font-semibold text-slate-700">Tidak ada antrean verifikasi warga baru</div>
-                    <div class="text-xs text-slate-400 mt-1">Semua warga RT sudah terverifikasi dan aktif.</div>
-                </div>
-            @endif
-        </div>
-
-        <!-- Rekapitulasi Iuran per Bulan -->
-        <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm flex flex-col">
-            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
-                <div>
-                    <h2 class="text-base font-bold text-slate-800">Rekapitulasi Kas Iuran</h2>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Total penerimaan per bulan</p>
+                    @empty
+                        <div class="py-6 text-center text-slate-400 text-xs">
+                            ✓ Belum ada laporan pengaduan
+                        </div>
+                    @endforelse
                 </div>
             </div>
 
-            <div class="space-y-3 flex-1">
-                @forelse($duesByMonth as $dbm)
-                    <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-emerald-50/50 hover:border-emerald-100 transition-all group">
-                        <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 font-bold text-xs group-hover:bg-emerald-500 group-hover:text-white transition-all">
-                            💰
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="text-xs font-bold text-slate-800">{{ $dbm->month_year }}</div>
-                            <div class="text-[10px] text-emerald-600 font-semibold">Iuran Masuk (Lunas)</div>
-                        </div>
-                        <div class="font-extrabold text-slate-800 text-sm shrink-0">
-                            Rp {{ number_format($dbm->total, 0, ',', '.') }}
-                        </div>
-                    </div>
-                @empty
-                    <div class="py-8 text-center text-slate-400 text-xs">
-                        <div class="text-3xl mb-2">📊</div>
-                        Belum ada rekaman penerimaan iuran.
-                    </div>
-                @endforelse
-            </div>
-
-            <div class="mt-4 pt-4 border-t border-slate-100">
-                <a href="{{ route('admin.dues') }}" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold text-xs shadow-md hover:-translate-y-0.5 transition-all">
-                    Kelola Selengkapnya &rarr;
-                </a>
-            </div>
         </div>
 
     </div>
 
-    <!-- Secondary Grid: Letter Queue + Complaint Queue -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        
-        <!-- Pending Letters Queue -->
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
-            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                <div>
-                    <h3 class="font-bold text-slate-800">Antrian Surat Pending</h3>
-                    <p class="text-[11px] text-slate-400">Tinjau dan setujui pengajuan surat warga</p>
-                </div>
-                <a href="{{ route('admin.letters') }}" class="text-xs font-bold text-pink-600 hover:underline flex items-center gap-1">
-                    Semua &rarr;
-                </a>
-            </div>
-
-            <div class="space-y-3">
-                @forelse($recentPendingLetters as $l)
-                    <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-amber-50/60 border border-amber-100 hover:bg-amber-50 transition">
-                        <div class="w-9 h-9 rounded-xl bg-amber-200 text-amber-900 flex items-center justify-center font-extrabold text-sm shrink-0">
-                            {{ strtoupper(substr($l->user->name, 0, 1)) }}
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="font-bold text-slate-800 text-xs">{{ $l->user->name }}</div>
-                            <div class="text-pink-600 font-semibold text-[11px]">{{ $l->letter_type }}</div>
-                            <div class="text-[10px] text-slate-400 truncate">{{ $l->purpose }}</div>
-                        </div>
-                        <a href="{{ route('admin.letters') }}" class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-400 text-amber-950 font-bold text-[11px] shrink-0 transition">
-                            Tinjau
-                        </a>
-                    </div>
-                @empty
-                    <div class="py-6 text-center text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-100">
-                        ✅ Tidak ada pengajuan surat pending.
-                    </div>
-                @endforelse
-            </div>
-        </div>
-
-        <!-- Recent Complaints -->
-        <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm">
-            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                <div>
-                    <h3 class="font-bold text-slate-800">Pengaduan Terbaru</h3>
-                    <p class="text-[11px] text-slate-400">Pantau & tindaklanjuti laporan warga</p>
-                </div>
-                <a href="{{ route('admin.complaints') }}" class="text-xs font-bold text-pink-600 hover:underline flex items-center gap-1">
-                    Semua &rarr;
-                </a>
-            </div>
-
-            <div class="space-y-3">
-                @forelse($recentComplaints as $c)
-                    <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100 hover:bg-white hover:border-slate-200 hover:shadow-sm transition">
-                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-400 to-amber-400 text-white flex items-center justify-center font-extrabold text-sm shrink-0">
-                            {{ strtoupper(substr($c->user->name, 0, 1)) }}
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <div class="font-bold text-slate-800 text-xs">{{ $c->title }}</div>
-                            <div class="text-[10px] text-slate-500">Oleh: {{ $c->user->name }}</div>
-                        </div>
-                        @if($c->status === 'pending')
-                            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800 border border-amber-200 shrink-0">Pending</span>
-                        @elseif($c->status === 'process')
-                            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-800 border border-sky-200 shrink-0">Diproses</span>
-                        @else
-                            <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200 shrink-0">Selesai</span>
-                        @endif
-                    </div>
-                @empty
-                    <div class="py-6 text-center text-slate-400 text-xs bg-slate-50 rounded-2xl border border-slate-100">
-                        ✅ Tidak ada pengaduan aktif.
-                    </div>
-                @endforelse
-            </div>
-        </div>
-
-    </div>
 </x-app-layout>

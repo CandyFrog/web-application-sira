@@ -9,10 +9,15 @@ use App\Http\Controllers\AdminLetterController;
 use App\Http\Controllers\AdminComplaintController;
 use App\Http\Controllers\AdminDueController;
 
-// Public / Guest Routes
+// Public Landing Page (Auto-redirect ke Dashboard jika sudah login)
 Route::get('/', function () {
-    return redirect()->route('login');
-});
+    if (auth()->check()) {
+        return auth()->user()->isAdmin()
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('warga.dashboard');
+    }
+    return view('welcome');
+})->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
